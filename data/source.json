@@ -1,0 +1,32 @@
+{
+  "source": "https://data.sba.gov/dataset/ppp-foia",
+  "files": [
+    {
+      "url": "https://data.sba.gov/sites/default/files/distribution/SBA-OCA-2022-07-001/public_150k_plus_240930.csv",
+      "rows": 968524
+    },
+    {
+      "url": "https://data.sba.gov/sites/default/files/distribution/SBA-OCA-2022-07-001/public_up_to_150k_1_240930.csv",
+      "rows": 31476
+    }
+  ],
+  "catalog": "https://data.sba.gov/dataset/ppp-foia",
+  "release": "2024-09-30",
+  "selection": "Файл 150k_plus, затем начало up_to_150k_1 до 1 000 000 корректных уникальных записей; это не случайная и не репрезентативная выборка.",
+  "encoding": "ISO-8859-1",
+  "rows": 1000000,
+  "skipped": 0,
+  "csv_sha256": "4a9e79709539115b016be53a032877971ac16f62b4eb72d25ea9e5f81f8d577b",
+  "license": "U.S. Government Works",
+  "excluded": [
+    "BorrowerName",
+    "BorrowerAddress",
+    "BorrowerCity",
+    "BorrowerZip",
+    "Race",
+    "Gender",
+    "Ethnicity"
+  ],
+  "scope": "Сумма current_amount — одобренная сумма, НЕ остаток долга. PPP не требовала залога. Сценарный портфель в схеме model независим от PPP.",
+  "prepared_on": "2026-11-25"
+}

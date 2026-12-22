@@ -1,0 +1,122 @@
+[
+  {
+    "region_code": "AE",
+    "name": "Navy FCU",
+    "approved": "40525.00",
+    "position": 1
+  },
+  {
+    "region_code": "AE",
+    "name": "Prestamos CDFI, LLC",
+    "approved": "20000.00",
+    "position": 2
+  },
+  {
+    "region_code": "AE",
+    "name": "JPMorgan Chase Bank, National Association",
+    "approved": "3462.00",
+    "position": 3
+  },
+  {
+    "region_code": "AK",
+    "name": "Northrim Bank",
+    "approved": "589906298.32",
+    "position": 1
+  },
+  {
+    "region_code": "AK",
+    "name": "First National Bank Alaska",
+    "approved": "566358274.99",
+    "position": 2
+  },
+  {
+    "region_code": "AK",
+    "name": "KeyBank National Association",
+    "approved": "162103340.20",
+    "position": 3
+  },
+  {
+    "region_code": "AL",
+    "name": "ServisFirst Bank",
+    "approved": "897744959.00",
+    "position": 1
+  },
+  {
+    "region_code": "AL",
+    "name": "Regions Bank",
+    "approved": "755770146.31",
+    "position": 2
+  },
+  {
+    "region_code": "AL",
+    "name": "Synovus Bank",
+    "approved": "430379755.62",
+    "position": 3
+  },
+  {
+    "region_code": "AR",
+    "name": "Arvest Bank",
+    "approved": "415641649.56",
+    "position": 1
+  },
+  {
+    "region_code": "AR",
+    "name": "Simmons Bank",
+    "approved": "271048200.36",
+    "position": 2
+  },
+  {
+    "region_code": "AR",
+    "name": "Centennial Bank",
+    "approved": "206811008.49",
+    "position": 3
+  },
+  {
+    "region_code": "AS",
+    "name": "ANZ Guam Inc",
+    "approved": "2877047.00",
+    "position": 1
+  },
+  {
+    "region_code": "AS",
+    "name": "Territorial Bank of American Samoa",
+    "approved": "1645490.33",
+    "position": 2
+  },
+  {
+    "region_code": "AS",
+    "name": "Bank of America, National Association",
+    "approved": "725055.00",
+    "position": 3
+  },
+  {
+    "region_code": "AZ",
+    "name": "JPMorgan Chase Bank, National Association",
+    "approved": "1096270809.23",
+    "position": 1
+  },
+  {
+    "region_code": "AZ",
+    "name": "Zions Bank, A Division of",
+    "approved": "684615318.23",
+    "position": 2
+  },
+  {
+    "region_code": "AZ",
+    "name": "MidFirst Bank",
+    "approved": "432032613.30",
+    "position": 3
+  },
+  {
+    "region_code": "CA",
+    "name": "JPMorgan Chase Bank, National Association",
+    "approved": "5668425892.50",
+    "position": 1
+  },
+  {
+    "region_code": "CA",
+    "name": "Bank of America, National Association",
+    "approved": "5371257437.74",
+    "position": 2
+  }
+]

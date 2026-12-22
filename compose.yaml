@@ -1,0 +1,15 @@
+name: business-support-oleynik-tokareva
+services:
+  postgres:
+    image: postgres:16.13
+    environment:
+      POSTGRES_DB: business_support
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:55449:5432"
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "track_io_timing=on"]
+    volumes:
+      - support_data:/var/lib/postgresql/data
+volumes:
+  support_data:

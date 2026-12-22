@@ -1,0 +1,25 @@
+{
+  "event_id": 92014,
+  "happened_at": "2026-11-25 23:48:58.763175+03:00",
+  "login_name": "postgres",
+  "actor_role": "support_operator",
+  "table_name": "model.loan",
+  "operation": "UPDATE",
+  "old_row": {
+    "status": "ACTIVE",
+    "loan_id": 1,
+    "issued_on": "2026-01-03",
+    "principal": 231000.0,
+    "borrower_id": 1,
+    "outstanding": 138600.0
+  },
+  "new_row": {
+    "status": "ACTIVE",
+    "loan_id": 1,
+    "issued_on": "2026-01-03",
+    "principal": 231000.0,
+    "borrower_id": 1,
+    "outstanding": 138599.0
+  },
+  "transaction_id": 952
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "query": "INSERT INTO history.ppp_loan SELECT $1,s.source_id,s.approved_on,s.state,s.industry,l.lender_id,s.initial_amount,s.current_amount,s.status,s.jobs FROM stage s JOIN history.lender l ON l.name=s.lender",
+    "calls": 1,
+    "total_ms": "32105.17",
+    "mean_ms": "32105.17",
+    "rows": 1000000,
+    "shared_blks_hit": 33723977,
+    "shared_blks_read": 2661
+  },
+  {
+    "query": "INSERT INTO model.loan_collateral SELECT c.collateral_id,c.collateral_id,c.appraised_value FROM model.collateral c",
+    "calls": 1,
+    "total_ms": "9526.40",
+    "mean_ms": "9526.40",
+    "rows": 21334,
+    "shared_blks_hit": 1645922,
+    "shared_blks_read": 0
+  },
+  {
+    "query": "SELECT count(*) AS rows,count(*)-count(DISTINCT source_id) AS duplicates,\n   count(*) FILTER(WHERE approved_on IS NULL OR current_amount IS NULL) AS missing_required,\n   count(*) FILTER(WHERE jobs IS NULL) AS jobs_not_reported FROM mart.ppp_current",
+    "calls": 6,
+    "total_ms": "2741.12",
+    "mean_ms": "456.85",
+    "rows": 6,
+    "shared_blks_hit": 73788,
+    "shared_blks_read": 0
+  },
+  {
+    "query": "CREATE INDEX ppp_region_industry ON history.ppp_loan(region_code,industry_code) INCLUDE(current_amount)",
+    "calls": 2,
+    "total_ms": "2075.60",
+    "mean_ms": "1037.80",
+    "rows": 0,
+    "shared_blks_hit": 12573,
+    "shared_blks_read": 0
+  },
+  {
+    "query": "COPY stage FROM STDIN WITH (FORMAT CSV,HEADER TRUE)",
+    "calls": 3,
+    "total_ms": "2031.18",
+    "mean_ms": "677.06",
+    "rows": 1000004,
+    "shared_blks_hit": 22,
+    "shared_blks_read": 0
+  },
+  {
+    "query": "INSERT INTO model.loan\n SELECT (b.borrower_id-$1)*$2+j,b.borrower_id,DATE $3+((b.borrower_id+j)%$4),\n round(f.revenue*($5+(b.borrower_id%$6)*$7),$8),\n CASE WHEN (b.borrower_id+j)%$9=$10 THEN $11 ELSE round(f.revenue*($12+(b.borrower_id%$13)*$14)*($15+(b.borrower_id%$16)*$17),$18) END,\n CASE WHEN (b.borrower_id+j)%$19=$20 THEN $21 ELSE $22 END\n FROM model.borrower b JOIN model.financial f USING(borrower_id) CROSS JOIN generate_series($23,$24) j",
+    "calls": 3,
+    "total_ms": "1962.36",
+    "mean_ms": "654.12",
+    "rows": 72000,
+    "shared_blks_hit": 1388706,
+    "shared_blks_read": 10
+  },
+  {
+    "query": "CREATE INDEX ppp_lender ON history.ppp_loan(lender_id) INCLUDE(current_amount)",
+    "calls": 2,
+    "total_ms": "1141.06",
+    "mean_ms": "570.53",
+    "rows": 0,
+    "shared_blks_hit": 12522,
+    "shared_blks_read": 0
+  },
+  {
+    "query": "VACUUM (ANALYZE)",
+    "calls": 1,
+    "total_ms": "773.97",
+    "mean_ms": "773.97",
+    "rows": 0,
+    "shared_blks_hit": 35113,
+    "shared_blks_read": 603
+  },
+  {
+    "query": "SELECT count(*),count(DISTINCT source_id),count(*) FILTER(WHERE source_id IS NULL OR approved_on IS NULL OR current_amount IS NULL OR initial_amount IS NULL OR current_amount<$1 OR initial_amount<$2 OR length(state)<>$3 OR state IS NULL OR industry IS NULL OR lender IS NULL OR status IS NULL OR jobs<$4) FROM stage",
+    "calls": 1,
+    "total_ms": "716.37",
+    "mean_ms": "716.37",
+    "rows": 1,
+    "shared_blks_hit": 3,
+    "shared_blks_read": 0
+  },
+  {
+    "query": "CREATE INDEX ppp_date ON history.ppp_loan(approved_on) INCLUDE(current_amount)",
+    "calls": 2,
+    "total_ms": "585.82",
+    "mean_ms": "292.91",
+    "rows": 0,
+    "shared_blks_hit": 12570,
+    "shared_blks_read": 3
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "code": "CA",
+    "loans": 130611,
+    "approved_amount": "69445769485.14"
+  },
+  {
+    "code": "NY",
+    "loans": 74107,
+    "approved_amount": "41997142337.61"
+  },
+  {
+    "code": "TX",
+    "loans": 76193,
+    "approved_amount": "40227239568.03"
+  },
+  {
+    "code": "FL",
+    "loans": 60030,
+    "approved_amount": "28192910898.56"
+  },
+  {
+    "code": "IL",
+    "loans": 40814,
+    "approved_amount": "23202989569.55"
+  },
+  {
+    "code": "PA",
+    "loans": 38536,
+    "approved_amount": "21352685992.09"
+  },
+  {
+    "code": "OH",
+    "loans": 32645,
+    "approved_amount": "18559020472.39"
+  },
+  {
+    "code": "NJ",
+    "loans": 32536,
+    "approved_amount": "17427776520.10"
+  },
+  {
+    "code": "MI",
+    "loans": 29802,
+    "approved_amount": "16384238914.48"
+  },
+  {
+    "code": "MA",
+    "loans": 27474,
+    "approved_amount": "14900901593.60"
+  },
+  {
+    "code": "GA",
+    "loans": 25834,
+    "approved_amount": "13060016120.26"
+  },
+  {
+    "code": "WA",
+    "loans": 23753,
+    "approved_amount": "12699786036.71"
+  },
+  {
+    "code": "VA",
+    "loans": 23267,
+    "approved_amount": "12226092432.42"
+  },
+  {
+    "code": "MN",
+    "loans": 19728,
+    "approved_amount": "11344378762.80"
+  },
+  {
+    "code": "NC",
+    "loans": 22827,
+    "approved_amount": "11090155873.21"
+  },
+  {
+    "code": "MD",
+    "loans": 18978,
+    "approved_amount": "10118434390.66"
+  },
+  {
+    "code": "CO",
+    "loans": 19743,
+    "approved_amount": "10027204504.03"
+  },
+  {
+    "code": "WI",
+    "loans": 17353,
+    "approved_amount": "9641643509.17"
+  },
+  {
+    "code": "IN",
+    "loans": 16599,
+    "approved_amount": "9278368336.27"
+  },
+  {
+    "code": "MO",
+    "loans": 16349,
+    "approved_amount": "8772631385.36"
+  }
+]

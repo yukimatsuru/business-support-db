@@ -1,0 +1,92 @@
+[
+  {
+    "sector": "Агрологистика",
+    "risk": "LOW",
+    "borrowers": 573,
+    "debt": "1124258400.00"
+  },
+  {
+    "sector": "Агрологистика",
+    "risk": "MEDIUM",
+    "borrowers": 427,
+    "debt": "2233587200.00"
+  },
+  {
+    "sector": "Молочное производство",
+    "risk": "HIGH",
+    "borrowers": 126,
+    "debt": "1094394000.00"
+  },
+  {
+    "sector": "Молочное производство",
+    "risk": "LOW",
+    "borrowers": 308,
+    "debt": "851725600.00"
+  },
+  {
+    "sector": "Молочное производство",
+    "risk": "MEDIUM",
+    "borrowers": 566,
+    "debt": "2957209400.00"
+  },
+  {
+    "sector": "Овощные хозяйства",
+    "risk": "LOW",
+    "borrowers": 572,
+    "debt": "1123464000.00"
+  },
+  {
+    "sector": "Овощные хозяйства",
+    "risk": "MEDIUM",
+    "borrowers": 428,
+    "debt": "2232787200.00"
+  },
+  {
+    "sector": "Переработка зерна",
+    "risk": "LOW",
+    "borrowers": 573,
+    "debt": "1126216800.00"
+  },
+  {
+    "sector": "Переработка зерна",
+    "risk": "MEDIUM",
+    "borrowers": 427,
+    "debt": "2229324800.00"
+  },
+  {
+    "sector": "Теплицы",
+    "risk": "HIGH",
+    "borrowers": 128,
+    "debt": "1115016000.00"
+  },
+  {
+    "sector": "Теплицы",
+    "risk": "LOW",
+    "borrowers": 310,
+    "debt": "849931500.00"
+  },
+  {
+    "sector": "Теплицы",
+    "risk": "MEDIUM",
+    "borrowers": 562,
+    "debt": "2947338400.00"
+  },
+  {
+    "sector": "Хранение продукции",
+    "risk": "HIGH",
+    "borrowers": 128,
+    "debt": "1113840000.00"
+  },
+  {
+    "sector": "Хранение продукции",
+    "risk": "LOW",
+    "borrowers": 309,
+    "debt": "849500300.00"
+  },
+  {
+    "sector": "Хранение продукции",
+    "risk": "MEDIUM",
+    "borrowers": 563,
+    "debt": "2945791400.00"
+  }
+]

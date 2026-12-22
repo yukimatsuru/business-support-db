@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+backups/*.dump
+!backups/business_support.dump
+data/*.csv.gz
+!data/ppp_sample.csv.gz
+results/benchmark_restart_local/
+.DS_Store
+Thumbs.db

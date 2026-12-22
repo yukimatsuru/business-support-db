@@ -1,0 +1,182 @@
+{
+  "method": "Один прогрев + три измерения; медиана Execution Time. Теплый кэш; shared_buffers и кэш ОС не очищались. PK/UNIQUE сохранены. Index Scan не принуждается.",
+  "version": "PostgreSQL 16.13, compiled by Visual C++ build 1944, 64-bit",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "rows": 1000000,
+  "queries": [
+    {
+      "id": "B1",
+      "title": "Одобрения за день",
+      "sql": "SELECT count(*),sum(current_amount) FROM history.ppp_loan WHERE approved_on=%s",
+      "params": [
+        "2020-05-09"
+      ],
+      "index": "ppp_date",
+      "before": {
+        "ms": 36.659,
+        "runs_ms": [
+          38.092,
+          36.659,
+          36.37
+        ],
+        "scans": [
+          "Seq Scan ppp_loan"
+        ],
+        "shared_hit": 12294,
+        "shared_read": 0
+      },
+      "after": {
+        "ms": 0.044,
+        "runs_ms": [
+          0.051,
+          0.042,
+          0.044
+        ],
+        "scans": [
+          "Index Only Scan ppp_date"
+        ],
+        "shared_hit": 5,
+        "shared_read": 0
+      }
+    },
+    {
+      "id": "B2",
+      "title": "Объем отдельного кредитора",
+      "sql": "SELECT count(*),sum(current_amount) FROM history.ppp_loan WHERE lender_id=%s",
+      "params": [
+        35
+      ],
+      "index": "ppp_lender",
+      "before": {
+        "ms": 48.837,
+        "runs_ms": [
+          47.735,
+          48.837,
+          49.988
+        ],
+        "scans": [
+          "Seq Scan ppp_loan"
+        ],
+        "shared_hit": 12294,
+        "shared_read": 0
+      },
+      "after": {
+        "ms": 0.02,
+        "runs_ms": [
+          0.02,
+          0.019,
+          0.021
+        ],
+        "scans": [
+          "Index Only Scan ppp_lender"
+        ],
+        "shared_hit": 4,
+        "shared_read": 0
+      }
+    },
+    {
+      "id": "B3",
+      "title": "Отрасль в регионе",
+      "sql": "SELECT count(*),sum(current_amount) FROM history.ppp_loan WHERE region_code=%s AND industry_code=%s",
+      "params": [
+        "AK",
+        "111998"
+      ],
+      "index": "ppp_region_industry",
+      "before": {
+        "ms": 56.272,
+        "runs_ms": [
+          55.137,
+          56.272,
+          56.644
+        ],
+        "scans": [
+          "Seq Scan ppp_loan"
+        ],
+        "shared_hit": 12294,
+        "shared_read": 0
+      },
+      "after": {
+        "ms": 0.027,
+        "runs_ms": [
+          0.027,
+          0.027,
+          0.025
+        ],
+        "scans": [
+          "Index Only Scan ppp_region_industry"
+        ],
+        "shared_hit": 4,
+        "shared_read": 0
+      }
+    },
+    {
+      "id": "B4",
+      "title": "Крупнейшие одобренные суммы",
+      "sql": "SELECT source_id,current_amount FROM history.ppp_loan ORDER BY current_amount DESC LIMIT 30",
+      "params": [],
+      "index": "ppp_amount",
+      "before": {
+        "ms": 150.929,
+        "runs_ms": [
+          151.44,
+          150.929,
+          149.539
+        ],
+        "scans": [
+          "Seq Scan ppp_loan"
+        ],
+        "shared_hit": 12294,
+        "shared_read": 0
+      },
+      "after": {
+        "ms": 0.022,
+        "runs_ms": [
+          0.022,
+          0.023,
+          0.017
+        ],
+        "scans": [
+          "Index Scan ppp_amount"
+        ],
+        "shared_hit": 8,
+        "shared_read": 0
+      }
+    },
+    {
+      "id": "B5",
+      "title": "Заявки с 400 и более рабочими местами",
+      "sql": "SELECT jobs,count(*) FROM history.ppp_loan WHERE jobs>=400 GROUP BY jobs ORDER BY jobs",
+      "params": [],
+      "index": "ppp_jobs",
+      "before": {
+        "ms": 64.582,
+        "runs_ms": [
+          63.209,
+          64.582,
+          64.736
+        ],
+        "scans": [
+          "Seq Scan ppp_loan"
+        ],
+        "shared_hit": 12294,
+        "shared_read": 0
+      },
+      "after": {
+        "ms": 0.87,
+        "runs_ms": [
+          0.878,
+          0.87,
+          0.851
+        ],
+        "scans": [
+          "Index Only Scan ppp_jobs"
+        ],
+        "shared_hit": 11,
+        "shared_read": 0
+      }
+    }
+  ],
+  "total_size_with_indexes": 289218560,
+  "added_index_bytes": "126984192"
+}

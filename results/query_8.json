@@ -1,0 +1,122 @@
+[
+  {
+    "industry_code": "238910",
+    "loans": 6441,
+    "unknown_jobs": 1,
+    "average_reported_jobs": "39.1891304347826087"
+  },
+  {
+    "industry_code": "441120",
+    "loans": 2772,
+    "unknown_jobs": 1,
+    "average_reported_jobs": "35.6420064958498737"
+  },
+  {
+    "industry_code": "111110",
+    "loans": 204,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "34.5441176470588235"
+  },
+  {
+    "industry_code": "111120",
+    "loans": 34,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "39.4117647058823529"
+  },
+  {
+    "industry_code": "111130",
+    "loans": 18,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "63.1666666666666667"
+  },
+  {
+    "industry_code": "111140",
+    "loans": 60,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "29.2333333333333333"
+  },
+  {
+    "industry_code": "111150",
+    "loans": 205,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "29.5902439024390244"
+  },
+  {
+    "industry_code": "111160",
+    "loans": 30,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "29.5333333333333333"
+  },
+  {
+    "industry_code": "111191",
+    "loans": 72,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "21.5694444444444444"
+  },
+  {
+    "industry_code": "111199",
+    "loans": 181,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "33.4530386740331492"
+  },
+  {
+    "industry_code": "111211",
+    "loans": 343,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "54.4139941690962099"
+  },
+  {
+    "industry_code": "111219",
+    "loans": 582,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "74.4725085910652921"
+  },
+  {
+    "industry_code": "111310",
+    "loans": 54,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "62.0925925925925926"
+  },
+  {
+    "industry_code": "111320",
+    "loans": 34,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "55.2941176470588235"
+  },
+  {
+    "industry_code": "111331",
+    "loans": 285,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "69.6771929824561404"
+  },
+  {
+    "industry_code": "111332",
+    "loans": 288,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "74.3472222222222222"
+  },
+  {
+    "industry_code": "111333",
+    "loans": 111,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "132.2612612612612613"
+  },
+  {
+    "industry_code": "111334",
+    "loans": 147,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "87.8367346938775510"
+  },
+  {
+    "industry_code": "111335",
+    "loans": 279,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "41.1469534050179211"
+  },
+  {
+    "industry_code": "111336",
+    "loans": 199,
+    "unknown_jobs": 0,
+    "average_reported_jobs": "79.3819095477386935"
+  }
+]

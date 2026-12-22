@@ -1,0 +1,250 @@
+[
+  {
+    "schemaname": "history",
+    "relname": "region",
+    "indexrelname": "region_pkey",
+    "idx_scan": 1012066,
+    "idx_tup_read": 1012008,
+    "idx_tup_fetch": 1012000
+  },
+  {
+    "schemaname": "history",
+    "relname": "lender",
+    "indexrelname": "lender_pkey",
+    "idx_scan": 1004083,
+    "idx_tup_read": 1000000,
+    "idx_tup_fetch": 1000000
+  },
+  {
+    "schemaname": "history",
+    "relname": "industry",
+    "indexrelname": "industry_pkey",
+    "idx_scan": 1001178,
+    "idx_tup_read": 1000000,
+    "idx_tup_fetch": 1000000
+  },
+  {
+    "schemaname": "ingest",
+    "relname": "batch",
+    "indexrelname": "batch_pkey",
+    "idx_scan": 1000001,
+    "idx_tup_read": 1000001,
+    "idx_tup_fetch": 1000001
+  },
+  {
+    "schemaname": "model",
+    "relname": "borrower",
+    "indexrelname": "borrower_pkey",
+    "idx_scan": 90034,
+    "idx_tup_read": 90042,
+    "idx_tup_fetch": 90031
+  },
+  {
+    "schemaname": "model",
+    "relname": "financial",
+    "indexrelname": "financial_pkey",
+    "idx_scan": 84024,
+    "idx_tup_read": 84024,
+    "idx_tup_fetch": 84022
+  },
+  {
+    "schemaname": "model",
+    "relname": "collateral",
+    "indexrelname": "collateral_pkey",
+    "idx_scan": 56026,
+    "idx_tup_read": 56026,
+    "idx_tup_fetch": 56026
+  },
+  {
+    "schemaname": "model",
+    "relname": "loan",
+    "indexrelname": "loan_pkey",
+    "idx_scan": 29360,
+    "idx_tup_read": 29369,
+    "idx_tup_fetch": 29360
+  },
+  {
+    "schemaname": "model",
+    "relname": "sector",
+    "indexrelname": "sector_pkey",
+    "idx_scan": 18002,
+    "idx_tup_read": 18002,
+    "idx_tup_fetch": 18000
+  },
+  {
+    "schemaname": "model",
+    "relname": "loan_collateral",
+    "indexrelname": "collateral_assigned",
+    "idx_scan": 13358,
+    "idx_tup_read": 6680,
+    "idx_tup_fetch": 3
+  },
+  {
+    "schemaname": "model",
+    "relname": "loan",
+    "indexrelname": "loan_borrower",
+    "idx_scan": 12004,
+    "idx_tup_read": 48011,
+    "idx_tup_fetch": 212
+  },
+  {
+    "schemaname": "model",
+    "relname": "guarantor",
+    "indexrelname": "guarantor_pkey",
+    "idx_scan": 8006,
+    "idx_tup_read": 8006,
+    "idx_tup_fetch": 8002
+  },
+  {
+    "schemaname": "history",
+    "relname": "lender",
+    "indexrelname": "lender_name_key",
+    "idx_scan": 4083,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "mart",
+    "relname": "borrower_risk",
+    "indexrelname": "borrower_risk_key",
+    "idx_scan": 12,
+    "idx_tup_read": 48002,
+    "idx_tup_fetch": 24002
+  },
+  {
+    "schemaname": "history",
+    "relname": "ppp_loan",
+    "indexrelname": "ppp_region_industry",
+    "idx_scan": 10,
+    "idx_tup_read": 154,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "model",
+    "relname": "loan_collateral",
+    "indexrelname": "loan_collateral_pkey",
+    "idx_scan": 10,
+    "idx_tup_read": 10,
+    "idx_tup_fetch": 2
+  },
+  {
+    "schemaname": "model",
+    "relname": "financial",
+    "indexrelname": "finance_profit",
+    "idx_scan": 6,
+    "idx_tup_read": 24,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "history",
+    "relname": "ppp_loan",
+    "indexrelname": "ppp_jobs",
+    "idx_scan": 4,
+    "idx_tup_read": 38012,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "history",
+    "relname": "ppp_loan",
+    "indexrelname": "ppp_lender",
+    "idx_scan": 4,
+    "idx_tup_read": 80,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "history",
+    "relname": "ppp_loan",
+    "indexrelname": "ppp_date",
+    "idx_scan": 4,
+    "idx_tup_read": 980,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "history",
+    "relname": "ppp_loan",
+    "indexrelname": "ppp_amount",
+    "idx_scan": 4,
+    "idx_tup_read": 120,
+    "idx_tup_fetch": 120
+  },
+  {
+    "schemaname": "ingest",
+    "relname": "batch",
+    "indexrelname": "batch_csv_sha256_key",
+    "idx_scan": 3,
+    "idx_tup_read": 3,
+    "idx_tup_fetch": 2
+  },
+  {
+    "schemaname": "ingest",
+    "relname": "batch",
+    "indexrelname": "one_active_batch",
+    "idx_scan": 1,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "model",
+    "relname": "guarantor",
+    "indexrelname": "guarantor_email_key",
+    "idx_scan": 0,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "model",
+    "relname": "borrower",
+    "indexrelname": "borrower_name_key",
+    "idx_scan": 0,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "history",
+    "relname": "ppp_loan",
+    "indexrelname": "ppp_loan_pkey",
+    "idx_scan": 0,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "model",
+    "relname": "sector",
+    "indexrelname": "sector_name_key",
+    "idx_scan": 0,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "model",
+    "relname": "loan_guarantor",
+    "indexrelname": "loan_guarantor_pkey",
+    "idx_scan": 0,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "model",
+    "relname": "region",
+    "indexrelname": "region_pkey",
+    "idx_scan": 0,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "security",
+    "relname": "audit_event",
+    "indexrelname": "audit_event_pkey",
+    "idx_scan": 0,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  },
+  {
+    "schemaname": "model",
+    "relname": "region",
+    "indexrelname": "region_name_key",
+    "idx_scan": 0,
+    "idx_tup_read": 0,
+    "idx_tup_fetch": 0
+  }
+]

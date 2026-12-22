@@ -1,0 +1,61 @@
+﻿Источник,Сущность,Атрибут,Тип,Пример,Обязательный,Ограничения PK FK UNIQUE CHECK,Категория,Уникальность поля
+SBA PPP,history.industry,code,text,211120,Да,PRIMARY KEY (code),Открытые данные,Да
+SBA PPP,history.lender,lender_id,integer,1,Да,PRIMARY KEY (lender_id),Открытые данные,Да
+SBA PPP,history.lender,name,text,"	Yankee Farm Credit, ACA",Да,UNIQUE (name),Открытые данные,Да
+SBA PPP,history.ppp_loan,batch_id,bigint,1,Да,"FOREIGN KEY (batch_id) REFERENCES ingest.batch(batch_id); PRIMARY KEY (batch_id, source_id)",Открытые данные,В составе ключа
+SBA PPP,history.ppp_loan,source_id,bigint,9547507704,Да,"PRIMARY KEY (batch_id, source_id)",Открытые данные,В составе ключа
+SBA PPP,history.ppp_loan,approved_on,date,2020-05-01,Да,,Открытые данные,Нет
+SBA PPP,history.ppp_loan,region_code,text,NA,Да,FOREIGN KEY (region_code) REFERENCES history.region(code),Открытые данные,Нет
+SBA PPP,history.ppp_loan,industry_code,text,325510,Да,FOREIGN KEY (industry_code) REFERENCES history.industry(code),Открытые данные,Нет
+SBA PPP,history.ppp_loan,lender_id,integer,3218,Да,FOREIGN KEY (lender_id) REFERENCES history.lender(lender_id),Открытые данные,Нет
+SBA PPP,history.ppp_loan,initial_amount,numeric,769358.78,Да,CHECK ((initial_amount >= (0)::numeric)),Открытые данные,Нет
+SBA PPP,history.ppp_loan,current_amount,numeric,769358.78,Да,CHECK ((current_amount >= (0)::numeric)),Открытые данные,Нет
+SBA PPP,history.ppp_loan,status,text,Paid in Full,Да,,Открытые данные,Нет
+SBA PPP,history.ppp_loan,jobs,integer,62,Нет,CHECK ((jobs >= 0)),Открытые данные,Нет
+SBA PPP,history.region,code,text,NV,Да,CHECK ((length(code) = 2)); PRIMARY KEY (code),Открытые данные,Да
+Загрузчик,ingest.batch,batch_id,bigint,1,Да,PRIMARY KEY (batch_id),Технические метаданные,Да
+Загрузчик,ingest.batch,csv_sha256,text,4a9e79709539115b016be53a032877971ac16f62b4eb72d25ea9e5f81f8d577b,Да,CHECK ((length(csv_sha256) = 64)); UNIQUE (csv_sha256),Технические метаданные,Да
+Загрузчик,ingest.batch,source_url,text,https://data.sba.gov/dataset/ppp-foia,Да,,Технические метаданные,Нет
+Загрузчик,ingest.batch,source_date,date,2024-09-30,Да,,Технические метаданные,Нет
+Загрузчик,ingest.batch,loaded_at,timestamp with time zone,2026-11-25 23:37:21.136348+03:00,Да,,Технические метаданные,Нет
+Загрузчик,ingest.batch,row_count,bigint,1000000,Да,CHECK ((row_count > 0)),Технические метаданные,Нет
+Загрузчик,ingest.batch,is_active,boolean,True,Да,,Технические метаданные,Нет
+Генератор сценариев,model.borrower,borrower_id,integer,1,Да,PRIMARY KEY (borrower_id),Учебный аналог коммерческих данных,Да
+Генератор сценариев,model.borrower,name,text,Учебное предприятие 0001,Да,UNIQUE (name),Учебный аналог коммерческих данных,Да
+Генератор сценариев,model.borrower,sector_id,smallint,2,Да,FOREIGN KEY (sector_id) REFERENCES model.sector(sector_id),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.borrower,region_code,text,RU-RYA,Да,FOREIGN KEY (region_code) REFERENCES model.region(code),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.borrower,scenario,boolean,True,Да,CHECK (scenario),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.collateral,collateral_id,integer,1,Да,PRIMARY KEY (collateral_id),Учебный аналог коммерческих данных,Да
+Генератор сценариев,model.collateral,kind,text,STOCK,Да,"CHECK ((kind = ANY (ARRAY['EQUIPMENT'::text, 'STOCK'::text, 'PROPERTY'::text])))",Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.collateral,appraised_value,numeric,127050.00,Да,CHECK ((appraised_value > (0)::numeric)),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.financial,borrower_id,integer,1,Да,"FOREIGN KEY (borrower_id) REFERENCES model.borrower(borrower_id); PRIMARY KEY (borrower_id, report_year)",Учебный аналог коммерческих данных,В составе ключа
+Генератор сценариев,model.financial,report_year,smallint,2025,Да,"CHECK (((report_year >= 2000) AND (report_year <= 2100))); PRIMARY KEY (borrower_id, report_year)",Учебный аналог коммерческих данных,В составе ключа
+Генератор сценариев,model.financial,revenue,numeric,1050000.00,Да,CHECK ((revenue > (0)::numeric)); CHECK ((net_profit <= revenue)),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.financial,net_profit,numeric,42000.00,Да,CHECK ((net_profit <= revenue)),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.guarantor,guarantor_id,integer,1,Да,PRIMARY KEY (guarantor_id),"Учебный аналог ПДн, все значения вымышлены",Да
+Генератор сценариев,model.guarantor,full_name,text,Учебный поручитель 1,Да,,"Учебный аналог ПДн, все значения вымышлены",Нет
+Генератор сценариев,model.guarantor,email,text,guarantor1@example.invalid,Да,CHECK ((POSITION(('@'::text) IN (email)) > 1)); UNIQUE (email),"Учебный аналог ПДн, все значения вымышлены",Да
+Генератор сценариев,model.loan,loan_id,integer,1,Да,PRIMARY KEY (loan_id),Учебный аналог коммерческих данных,Да
+Генератор сценариев,model.loan,borrower_id,integer,1,Да,FOREIGN KEY (borrower_id) REFERENCES model.borrower(borrower_id),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.loan,issued_on,date,2026-01-03,Да,,Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.loan,principal,numeric,231000.00,Да,CHECK (((outstanding >= (0)::numeric) AND (outstanding <= principal))); CHECK ((principal > (0)::numeric)),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.loan,outstanding,numeric,138600.00,Да,CHECK (((outstanding >= (0)::numeric) AND (outstanding <= principal))); CHECK (((status <> 'CLOSED'::text) OR (outstanding = (0)::numeric))),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.loan,status,text,ACTIVE,Да,"CHECK ((status = ANY (ARRAY['ACTIVE'::text, 'CLOSED'::text]))); CHECK (((status <> 'CLOSED'::text) OR (outstanding = (0)::numeric)))",Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.loan_collateral,loan_id,integer,1,Да,"FOREIGN KEY (loan_id) REFERENCES model.loan(loan_id); PRIMARY KEY (loan_id, collateral_id)",Учебный аналог коммерческих данных,В составе ключа
+Генератор сценариев,model.loan_collateral,collateral_id,integer,1,Да,"FOREIGN KEY (collateral_id) REFERENCES model.collateral(collateral_id); PRIMARY KEY (loan_id, collateral_id)",Учебный аналог коммерческих данных,В составе ключа
+Генератор сценариев,model.loan_collateral,assigned_value,numeric,127050.00,Да,CHECK ((assigned_value > (0)::numeric)),Учебный аналог коммерческих данных,Нет
+Генератор сценариев,model.loan_guarantor,loan_id,integer,9,Да,"FOREIGN KEY (loan_id) REFERENCES model.loan(loan_id); PRIMARY KEY (loan_id, guarantor_id)",Учебный аналог коммерческих данных,В составе ключа
+Генератор сценариев,model.loan_guarantor,guarantor_id,integer,10,Да,"FOREIGN KEY (guarantor_id) REFERENCES model.guarantor(guarantor_id); PRIMARY KEY (loan_id, guarantor_id)",Учебный аналог коммерческих данных,В составе ключа
+Генератор сценариев,model.region,code,text,RU-TUL,Да,PRIMARY KEY (code),Открытые учебные справочники,Да
+Генератор сценариев,model.region,name,text,Тульская область,Да,UNIQUE (name),Открытые учебные справочники,Да
+Генератор сценариев,model.sector,sector_id,smallint,1,Да,PRIMARY KEY (sector_id),Открытые учебные справочники,Да
+Генератор сценариев,model.sector,name,text,Переработка зерна,Да,UNIQUE (name),Открытые учебные справочники,Да
+Триггер аудита,security.audit_event,event_id,bigint,60001,Да,PRIMARY KEY (event_id),Ограниченный доступ,Да
+Триггер аудита,security.audit_event,happened_at,timestamp with time zone,2026-11-25 23:39:06.193924+03:00,Да,,Ограниченный доступ,Нет
+Триггер аудита,security.audit_event,login_name,text,postgres,Да,,Ограниченный доступ,Нет
+Триггер аудита,security.audit_event,actor_role,text,postgres,Да,,Ограниченный доступ,Нет
+Триггер аудита,security.audit_event,table_name,text,model.financial,Да,,Ограниченный доступ,Нет
+Триггер аудита,security.audit_event,operation,text,INSERT,Да,"CHECK ((operation = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text])))",Ограниченный доступ,Нет
+Триггер аудита,security.audit_event,old_row,jsonb,NULL,Нет,,Ограниченный доступ,Нет
+Триггер аудита,security.audit_event,new_row,jsonb,"{'revenue': 1050000.0, 'net_profit': 42000.0, 'borrower_id': 1, '",Нет,,Ограниченный доступ,Нет
+Триггер аудита,security.audit_event,transaction_id,bigint,762,Да,,Ограниченный доступ,Нет

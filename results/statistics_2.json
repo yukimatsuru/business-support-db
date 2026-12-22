@@ -1,0 +1,42 @@
+[
+  {
+    "query": "BEGIN",
+    "calls": 171
+  },
+  {
+    "query": "ROLLBACK",
+    "calls": 66
+  },
+  {
+    "query": "ROLLBACK TO \"_pg3_1\"",
+    "calls": 25
+  },
+  {
+    "query": "RELEASE \"_pg3_1\"",
+    "calls": 25
+  },
+  {
+    "query": "SAVEPOINT \"_pg3_1\"",
+    "calls": 25
+  },
+  {
+    "query": "COMMIT",
+    "calls": 25
+  },
+  {
+    "query": "FETCH FORWARD 1000 FROM \"risk_export\"",
+    "calls": 21
+  },
+  {
+    "query": "SET LOCAL ROLE support_analyst",
+    "calls": 11
+  },
+  {
+    "query": "SELECT count(*) FROM ingest.batch",
+    "calls": 7
+  },
+  {
+    "query": "SELECT pg_advisory_xact_lock($1,$2)",
+    "calls": 7
+  }
+]

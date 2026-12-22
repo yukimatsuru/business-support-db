@@ -1,0 +1,20 @@
+[
+  {
+    "role": "support_analyst",
+    "sql": "SELECT * FROM model.guarantor",
+    "sqlstate": "42501",
+    "message": "permission denied for schema model\nLINE 1: SELECT * FROM model.guarantor\n                      ^"
+  },
+  {
+    "role": "support_analyst",
+    "sql": "UPDATE model.loan SET outstanding=0 WHERE loan_id=1",
+    "sqlstate": "42501",
+    "message": "permission denied for schema model\nLINE 1: UPDATE model.loan SET outstanding=0 WHERE loan_id=1\n               ^"
+  },
+  {
+    "role": "support_admin",
+    "sql": "DELETE FROM security.audit_event",
+    "sqlstate": "42501",
+    "message": "permission denied for table audit_event"
+  }
+]

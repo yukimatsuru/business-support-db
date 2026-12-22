@@ -1,0 +1,142 @@
+[
+  {
+    "loan_id": 9,
+    "principal": "483000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 18,
+    "principal": "275000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 27,
+    "principal": "567000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 36,
+    "principal": "319000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 45,
+    "principal": "192000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 54,
+    "principal": "544000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 63,
+    "principal": "216000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 72,
+    "principal": "608000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 81,
+    "principal": "451000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 90,
+    "principal": "903000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 99,
+    "principal": "495000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 108,
+    "principal": "987000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 117,
+    "principal": "800000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 126,
+    "principal": "312000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 135,
+    "principal": "864000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 144,
+    "principal": "336000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 153,
+    "principal": "1239000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 162,
+    "principal": "671000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 171,
+    "principal": "1323000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  },
+  {
+    "loan_id": 180,
+    "principal": "715000.00",
+    "collateral": "0",
+    "coverage_pct": "0.00",
+    "deficit_rank": 1
+  }
+]

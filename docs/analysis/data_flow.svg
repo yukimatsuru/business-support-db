@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="940" viewBox="0 0 1500 940">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#80586e"/></marker></defs>
+<rect width="1500" height="940" fill="#f6f3ed"/>
+<g font-family="Arial" fill="#302335"><text x="60" y="70" font-size="36" font-weight="bold">Потоки данных и границы доступа</text><text x="60" y="110" font-size="22">Контур поддержки бизнеса · Олейник Валерия · Токарева Дарья</text></g>
+<g fill="#fff" stroke="#80586e" stroke-width="2">
+<rect x="60" y="165" width="390" height="120" rx="8"/><rect x="555" y="165" width="390" height="120" rx="8"/><rect x="1050" y="165" width="390" height="120" rx="8"/>
+<rect x="555" y="360" width="390" height="135" rx="8"/><rect x="1050" y="360" width="390" height="135" rx="8"/><rect x="60" y="360" width="390" height="135" rx="8"/>
+<rect x="60" y="580" width="390" height="130" rx="8"/><rect x="555" y="580" width="390" height="130" rx="8"/><rect x="1050" y="580" width="390" height="130" rx="8"/>
+<rect x="60" y="800" width="1380" height="85" rx="8"/>
+</g>
+<g stroke="#80586e" fill="none" stroke-width="3" marker-end="url(#a)"><path d="M450,225 H550"/><path d="M945,225 H1045"/><path d="M1245,285 V355"/><path d="M1050,425 H950"/><path d="M750,495 V575"/><path d="M450,425 H550"/><path d="M255,495 V575"/><path d="M945,645 H1045"/></g>
+<g font-family="Arial" font-size="25" text-anchor="middle" fill="#302335">
+<text x="255" y="210" font-weight="bold">Открытый источник SBA</text><text x="255" y="250">CSV + дата выпуска</text>
+<text x="750" y="210" font-weight="bold">Python: подготовка среза</text><text x="750" y="250">UTF-8 gzip + SHA-256</text>
+<text x="1245" y="210" font-weight="bold">Временная stage</text><text x="1245" y="250">COPY + проверки качества</text>
+<text x="1245" y="405" font-weight="bold">Транзакция загрузки</text><text x="1245" y="443">Справочники + факты</text><text x="1245" y="477">Версия → active → COMMIT</text>
+<text x="750" y="405" font-weight="bold">Витрины mart</text><text x="750" y="443">PPP: VIEW активной версии</text><text x="750" y="477">Риск: MATERIALIZED VIEW</text>
+<text x="255" y="405" font-weight="bold">Учебный портфель</text><text x="255" y="443">seed.sql / оператор</text><text x="255" y="477">Ограничения + триггеры</text>
+<text x="255" y="622" font-weight="bold">Аудит изменений</text><text x="255" y="660">OLD / NEW + учётная запись</text><text x="255" y="694">Чтение: роль аудитора</text>
+<text x="750" y="622" font-weight="bold">Аналитик: только чтение</text><text x="750" y="660">SQL → Python → JSON / CSV</text><text x="750" y="694">Без контактов поручителей</text>
+<text x="1245" y="622" font-weight="bold">Браузерный интерфейс</text><text x="1245" y="660">Локальный снимок data.js</text><text x="1245" y="694">или API на 127.0.0.1</text>
+<text x="750" y="835">Ошибка загрузки → ROLLBACK → прежняя версия остаётся активной.</text><text x="750" y="868">Учебный портфель и история PPP не связываются по заёмщикам и не смешивают валюты.</text>
+</g></svg>

@@ -1,0 +1,420 @@
+{
+  "date": "2026-11-28",
+  "project": "support",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "method": "Restart before every measured SELECT; debug_io_direct=data; 0 user relation buffers checked before each query; no warmup; 3 repeats; median Execution Time; same data and planner settings in both phases",
+  "scope": "PostgreSQL user buffers reset. Direct I/O minimizes OS relation-file caching. Controller/SSD cache is not reset; this is not a completely uncached physical-disk measurement.",
+  "queries": [
+    {
+      "id": "B1",
+      "sql": "SELECT count(*),sum(current_amount) FROM history.ppp_loan WHERE approved_on=%s",
+      "params": [
+        "2020-05-09"
+      ],
+      "before": {
+        "median_ms": 485.114,
+        "runs_ms": [
+          485.114,
+          473.32,
+          489.683
+        ],
+        "shared_hit": 0,
+        "shared_read": 12294,
+        "io_read_ms": 426.131,
+        "rows": 1,
+        "scans": [
+          "Seq Scan ppp_loan"
+        ]
+      },
+      "after": {
+        "median_ms": 1.761,
+        "runs_ms": [
+          1.613,
+          2.05,
+          1.761
+        ],
+        "shared_hit": 0,
+        "shared_read": 5,
+        "io_read_ms": 1.515,
+        "rows": 1,
+        "scans": [
+          "Index Only Scan ppp_date"
+        ]
+      },
+      "speedup": 275.4764338444066
+    },
+    {
+      "id": "B2",
+      "sql": "SELECT count(*),sum(current_amount) FROM history.ppp_loan WHERE lender_id=%s",
+      "params": [
+        35
+      ],
+      "before": {
+        "median_ms": 505.927,
+        "runs_ms": [
+          505.927,
+          534.61,
+          500.84
+        ],
+        "shared_hit": 0,
+        "shared_read": 12294,
+        "io_read_ms": 436.675,
+        "rows": 1,
+        "scans": [
+          "Seq Scan ppp_loan"
+        ]
+      },
+      "after": {
+        "median_ms": 1.622,
+        "runs_ms": [
+          1.506,
+          1.83,
+          1.622
+        ],
+        "shared_hit": 3,
+        "shared_read": 4,
+        "io_read_ms": 1.377,
+        "rows": 1,
+        "scans": [
+          "Index Only Scan ppp_lender"
+        ]
+      },
+      "speedup": 311.9155363748459
+    },
+    {
+      "id": "B3",
+      "sql": "SELECT count(*),sum(current_amount) FROM history.ppp_loan WHERE region_code=%s AND industry_code=%s",
+      "params": [
+        "AK",
+        "111998"
+      ],
+      "before": {
+        "median_ms": 509.486,
+        "runs_ms": [
+          511.306,
+          508.381,
+          509.486
+        ],
+        "shared_hit": 0,
+        "shared_read": 12294,
+        "io_read_ms": 426.452,
+        "rows": 1,
+        "scans": [
+          "Seq Scan ppp_loan"
+        ]
+      },
+      "after": {
+        "median_ms": 1.587,
+        "runs_ms": [
+          1.936,
+          1.587,
+          1.492
+        ],
+        "shared_hit": 0,
+        "shared_read": 4,
+        "io_read_ms": 1.403,
+        "rows": 1,
+        "scans": [
+          "Index Only Scan ppp_region_industry"
+        ]
+      },
+      "speedup": 321.0371770636421
+    },
+    {
+      "id": "B4",
+      "sql": "SELECT source_id,current_amount FROM history.ppp_loan ORDER BY current_amount DESC LIMIT 30",
+      "params": [],
+      "before": {
+        "median_ms": 529.668,
+        "runs_ms": [
+          529.668,
+          525.144,
+          548.554
+        ],
+        "shared_hit": 3,
+        "shared_read": 12294,
+        "io_read_ms": 349.086,
+        "rows": 30,
+        "scans": [
+          "Seq Scan ppp_loan"
+        ]
+      },
+      "after": {
+        "median_ms": 2.192,
+        "runs_ms": [
+          2.192,
+          2.383,
+          1.875
+        ],
+        "shared_hit": 0,
+        "shared_read": 8,
+        "io_read_ms": 2.114,
+        "rows": 30,
+        "scans": [
+          "Index Scan ppp_amount"
+        ]
+      },
+      "speedup": 241.6368613138686
+    },
+    {
+      "id": "B5",
+      "sql": "SELECT jobs,count(*) FROM history.ppp_loan WHERE jobs>=400 GROUP BY jobs ORDER BY jobs",
+      "params": [],
+      "before": {
+        "median_ms": 523.972,
+        "runs_ms": [
+          523.972,
+          521.671,
+          534.146
+        ],
+        "shared_hit": 3,
+        "shared_read": 12294,
+        "io_read_ms": 438.073,
+        "rows": 101,
+        "scans": [
+          "Seq Scan ppp_loan"
+        ]
+      },
+      "after": {
+        "median_ms": 3.561,
+        "runs_ms": [
+          3.424,
+          4.699,
+          3.561
+        ],
+        "shared_hit": 0,
+        "shared_read": 11,
+        "io_read_ms": 2.513,
+        "rows": 101,
+        "scans": [
+          "Index Only Scan ppp_jobs"
+        ]
+      },
+      "speedup": 147.14181409716372
+    }
+  ],
+  "runs": [
+    {
+      "query": "B1",
+      "phase": "before",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:18.003385+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B1",
+      "phase": "before",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:19.084161+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B1",
+      "phase": "before",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:20.128040+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B2",
+      "phase": "before",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:21.217247+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B2",
+      "phase": "before",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:22.249953+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B2",
+      "phase": "before",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:23.384894+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B3",
+      "phase": "before",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:24.553473+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B3",
+      "phase": "before",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:25.604915+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B3",
+      "phase": "before",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:26.675418+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B4",
+      "phase": "before",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:27.735437+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B4",
+      "phase": "before",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:28.813144+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B4",
+      "phase": "before",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:29.902270+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B5",
+      "phase": "before",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:31.002972+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B5",
+      "phase": "before",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:32.183305+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B5",
+      "phase": "before",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:33.249527+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B1",
+      "phase": "after",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:44.397115+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B1",
+      "phase": "after",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:45.061657+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B1",
+      "phase": "after",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:45.612127+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B2",
+      "phase": "after",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:46.203696+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B2",
+      "phase": "after",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:46.825051+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B2",
+      "phase": "after",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:47.470539+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B3",
+      "phase": "after",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:48.038287+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B3",
+      "phase": "after",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:48.636001+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B3",
+      "phase": "after",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:49.196962+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B4",
+      "phase": "after",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:49.868583+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B4",
+      "phase": "after",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:50.458848+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B4",
+      "phase": "after",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:51.133866+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B5",
+      "phase": "after",
+      "repeat": 1,
+      "server_start": "2026-11-28T17:57:51.716073+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B5",
+      "phase": "after",
+      "repeat": 2,
+      "server_start": "2026-11-28T17:57:52.313127+03:00",
+      "cached_user_blocks_before": 0
+    },
+    {
+      "query": "B5",
+      "phase": "after",
+      "repeat": 3,
+      "server_start": "2026-11-28T17:57:52.878785+03:00",
+      "cached_user_blocks_before": 0
+    }
+  ],
+  "source_script_sha256": "2592d56f82023e50f8a4a8aa9de8b63afdc1247df6f3b8701373b4acebbdf6a6",
+  "server": "PostgreSQL 16.13, compiled by Visual C++ build 1944, 64-bit",
+  "rows": 1000000,
+  "settings": {
+    "shared_buffers": "256MB",
+    "debug_io_direct": "data",
+    "jit": "off",
+    "max_parallel_workers_per_gather": "0",
+    "track_io_timing": "on",
+    "autovacuum": "off"
+  },
+  "completed": true
+}
